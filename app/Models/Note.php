@@ -65,4 +65,10 @@ class Note extends Model
         $rel = $this->sharedWith()->where('users.id', $user->id)->first();
         return $rel ? $rel->pivot->permission : null;
     }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
 }

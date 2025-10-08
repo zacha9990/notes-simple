@@ -1,12 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between w-full">
             <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                 {{ __('Detail Catatan') }}
             </h2>
             <a href="{{ route('notes.index') }}"
-               class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-               ← Kembali ke daftar
+            class="text-sm font-medium text-blue-600 hover:text-blue-800 transition">
+            ← Kembali ke daftar
             </a>
         </div>
     </x-slot>
@@ -78,17 +78,22 @@
                     <div class="mt-6 border-t pt-4">
                         <h4 class="text-sm font-semibold text-gray-700 mb-2">Bagikan catatan ini</h4>
 
-                        <form action="{{ route('notes.share', $note) }}" method="POST" class="flex flex-col sm:flex-row sm:items-center gap-2">
+                        <form action="{{ route('notes.share', $note) }}" method="POST"
+                            class="flex flex-wrap items-center gap-2">
                             @csrf
                             <input type="email" name="email" placeholder="Email pengguna (contoh: user@example.com)"
-                                class="w-full sm:w-1/2 px-3 py-2 border rounded-lg" required>
+                                class="flex-grow min-w-[220px] px-3 py-2 mr-2 border rounded-lg" required>
 
-                            <select name="permission" class="px-3 py-2 border rounded-lg">
+                            <select name="permission"
+                                class="px-3 py-2 mr-2 border rounded-lg bg-white">
                                 <option value="view">View</option>
                                 <option value="edit">Edit</option>
                             </select>
 
-                            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Bagikan</button>
+                            <button type="submit"
+                                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                Bagikan
+                            </button>
                         </form>
 
                         {{-- Daftar yang sudah dibagikan --}}
@@ -114,6 +119,55 @@
                         @endif
                     </div>
                 @endif
+
+                {{-- Komentar --}}
+                <div class="mt-10 border-t pt-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">💬 Komentar</h3>
+
+                    {{-- Form tambah komentar --}}
+                    @auth
+                        <form action="{{ route('comments.store', $note) }}" method="POST" class="mb-6">
+                            @csrf
+                            <textarea name="body" rows="3"
+                                class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                                placeholder="Tulis komentar..." required></textarea>
+                            <div class="flex justify-end mt-2">
+                                <button type="submit"
+                                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                    Kirim
+                                </button>
+                            </div>
+                        </form>
+                    @endauth
+
+                    {{-- Daftar komentar --}}
+                    <div class="space-y-4">
+                        @forelse($note->comments()->latest()->get() as $comment)
+                            <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="text-sm font-semibold text-gray-800">{{ $comment->user->name }}</div>
+                                        <div class="text-xs text-gray-500">{{ $comment->created_at->diffForHumans() }}</div>
+                                    </div>
+
+                                    @if(auth()->id() === $comment->user_id || auth()->id() === $note->user_id)
+                                        <form action="{{ route('comments.destroy', [$note, $comment]) }}" method="POST"
+                                            onsubmit="return confirm('Hapus komentar ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="text-xs text-red-500 hover:text-red-700">Hapus</button>
+                                        </form>
+                                    @endif
+                                </div>
+
+                                <p class="mt-2 text-gray-700 whitespace-pre-line">{{ $comment->body }}</p>
+                            </div>
+                        @empty
+                            <p class="text-sm text-gray-500 italic">Belum ada komentar.</p>
+                        @endforelse
+                    </div>
+                </div>
+
 
             </div>
         </div>
