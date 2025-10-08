@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Note;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class NoteController extends Controller
 {
@@ -77,5 +78,22 @@ class NoteController extends Controller
         $this->authorize('view', $note);
         $note->load('user', 'sharedWith');
         return view('notes.show', compact('note'));
+    }
+
+    public function togglePublic(Note $note)
+    {
+        $this->authorize('update', $note);
+
+        if ($note->is_public) {
+            $note->update(['is_public' => false]);
+            return back()->with('success', 'Catatan tidak lagi dibagikan ke publik.');
+        }
+
+        if (!$note->public_uuid) {
+            $note->update(['public_uuid' => Str::uuid()]);
+        }
+
+        $note->update(['is_public' => true]);
+        return back()->with('success', 'Catatan sekarang publik!');
     }
 }

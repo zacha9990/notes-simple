@@ -31,22 +31,48 @@
                 </div>
 
                 {{-- Tombol aksi --}}
-                <div class="flex justify-end items-center space-x-4">
-                    <a href="{{ route('notes.edit', $note) }}"
-                       class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm transition">
-                        ✏️ Edit
-                    </a>
+                <div class="flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center space-x-4">
+                        <a href="{{ route('notes.edit', $note) }}"
+                        class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm transition">
+                            ✏️ Edit
+                        </a>
 
-                    <form action="{{ route('notes.destroy', $note) }}" method="POST"
-                          onsubmit="return confirm('Yakin ingin menghapus catatan ini?')">
+                        <form action="{{ route('notes.destroy', $note) }}" method="POST"
+                            onsubmit="return confirm('Yakin ingin menghapus catatan ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                    class="px-5 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg shadow-sm transition">
+                                🗑️ Hapus
+                            </button>
+                        </form>
+                    </div>
+
+                    {{-- Tombol publik --}}
+                    <form action="{{ route('notes.togglePublic', $note) }}" method="POST">
                         @csrf
-                        @method('DELETE')
+                        @method('PATCH')
                         <button type="submit"
-                                class="px-5 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg shadow-sm transition">
-                            🗑️ Hapus
+                                class="px-5 py-2 {{ $note->is_public ? 'bg-gray-500 hover:bg-gray-600' : 'bg-green-600 hover:bg-green-700' }} text-white rounded-lg shadow-sm transition">
+                            {{ $note->is_public ? '🔒 Batalkan Publikasi' : '🌐 Bagikan ke Publik' }}
                         </button>
                     </form>
                 </div>
+
+                {{-- Link publik jika aktif --}}
+                @if($note->is_public)
+                    <div class="mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm">
+                        <div class="text-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                            <span>🔗 Catatan ini publik di:</span>
+                            <a href="{{ route('public.notes.show', $note->public_uuid) }}" target="_blank"
+                            class="text-blue-600 font-medium break-all hover:underline mt-2 sm:mt-0">
+                                {{ route('public.notes.show', $note->public_uuid) }}
+                            </a>
+                        </div>
+                    </div>
+                @endif
+
 
                 @if(auth()->id() === $note->user_id)
                     <div class="mt-6 border-t pt-4">
