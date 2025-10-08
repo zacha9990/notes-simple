@@ -1,4 +1,6 @@
-<x-app-layout>
+<div class="max-w-4xl mx-auto px-6 lg:px-8 py-10">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+    <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between w-full">
             <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
@@ -12,7 +14,7 @@
     </x-slot>
 
     <div class="py-10 bg-gray-50 min-h-screen">
-        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
                 {{-- Judul --}}
                 <h1 class="text-3xl font-bold text-gray-900 mb-4">
@@ -38,7 +40,7 @@
                             ✏️ Edit
                         </a>
 
-                        <form action="{{ route('notes.destroy', $note) }}" method="POST"
+                        <form action="{{ route('notes.destroy', $note) }}" method="POST" style="margin-bottom:0px" class="mb-0 flex items-center"
                             onsubmit="return confirm('Yakin ingin menghapus catatan ini?')">
                             @csrf
                             @method('DELETE')
@@ -54,7 +56,7 @@
                         @csrf
                         @method('PATCH')
                         <button type="submit"
-                                class="px-5 py-2 {{ $note->is_public ? 'bg-gray-500 hover:bg-gray-600' : 'bg-green-600 hover:bg-green-700' }} text-white rounded-lg shadow-sm transition">
+                                class="px-5 py-2 {{ $note->is_public ? 'bg-gray-500 hover:bg-gray-600' : 'bg-green-600 hover:bg-green-700' }} text-black rounded-lg shadow-sm transition">
                             {{ $note->is_public ? '🔒 Batalkan Publikasi' : '🌐 Bagikan ke Publik' }}
                         </button>
                     </form>
@@ -173,3 +175,4 @@
         </div>
     </div>
 </x-app-layout>
+</div></div>

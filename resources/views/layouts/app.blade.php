@@ -18,38 +18,30 @@
     <script src="{{ mix('js/app.js') }}" defer></script>
 </head>
 
-<body class="font-sans bg-gray-50 text-gray-800 antialiased">
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
     <div class="min-h-screen flex flex-col">
-        {{-- Navbar --}}
         @include('layouts.navigation')
 
-        {{-- Header --}}
         @if (isset($header))
-            <header class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-gray-100">
-                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <header class="bg-white shadow-sm border-b border-gray-100">
+                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                     {{ $header }}
                 </div>
             </header>
         @endif
 
-        {{-- Flash message global --}}
-        @if (session('success') || session('error'))
-            <div class="max-w-4xl mx-auto mt-4 px-4">
-                <div class="{{ session('success') ? 'bg-green-50 border-green-400 text-green-700' : 'bg-red-50 border-red-400 text-red-700' }} border rounded-lg px-4 py-3 shadow-sm">
-                    {{ session('success') ?? session('error') }}
-                </div>
-            </div>
-        @endif
+        <!-- Flash Messages -->
+        @include('layouts.flash')
 
-        {{-- Main content --}}
-        <main class="flex-1 transition-all duration-200 ease-out">
+        <!-- Page Content -->
+        <main class="flex-grow">
             {{ $slot }}
         </main>
 
-        {{-- Footer --}}
-        <footer class="mt-12 py-6 text-center text-sm text-gray-500 border-t border-gray-200">
-            © {{ date('Y') }} — <span class="font-semibold">{{ config('app.name', 'Notepad App') }}</span>. All rights reserved.
+        <footer class="bg-white border-t border-gray-100 text-center text-xs text-gray-500 py-4">
+            <p>© {{ date('Y') }} — <span class="font-semibold">{{ config('app.name') }}</span>. All rights reserved.</p>
         </footer>
     </div>
 </body>
+
 </html>

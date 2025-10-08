@@ -1,4 +1,6 @@
-<x-app-layout>
+<div class="max-w-4xl mx-auto px-6 lg:px-8 py-10">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+        <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
             ✏️ Edit Catatan
@@ -45,3 +47,4 @@
         </div>
     </div>
 </x-app-layout>
+</div></div>
