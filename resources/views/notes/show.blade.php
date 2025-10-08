@@ -47,6 +47,48 @@
                         </button>
                     </form>
                 </div>
+
+                @if(auth()->id() === $note->user_id)
+                    <div class="mt-6 border-t pt-4">
+                        <h4 class="text-sm font-semibold text-gray-700 mb-2">Bagikan catatan ini</h4>
+
+                        <form action="{{ route('notes.share', $note) }}" method="POST" class="flex flex-col sm:flex-row sm:items-center gap-2">
+                            @csrf
+                            <input type="email" name="email" placeholder="Email pengguna (contoh: user@example.com)"
+                                class="w-full sm:w-1/2 px-3 py-2 border rounded-lg" required>
+
+                            <select name="permission" class="px-3 py-2 border rounded-lg">
+                                <option value="view">View</option>
+                                <option value="edit">Edit</option>
+                            </select>
+
+                            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Bagikan</button>
+                        </form>
+
+                        {{-- Daftar yang sudah dibagikan --}}
+                        @if($note->sharedWith->isNotEmpty())
+                            <div class="mt-4">
+                                <h5 class="text-sm text-gray-600 mb-2">Sudah dibagikan ke:</h5>
+                                <ul class="space-y-2">
+                                    @foreach($note->sharedWith as $shared)
+                                        <li class="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                                            <div>
+                                                <div class="text-sm font-medium">{{ $shared->name ?? $shared->email }}</div>
+                                                <div class="text-xs text-gray-500">({{ $shared->email }}) — {{ $shared->pivot->permission }}</div>
+                                            </div>
+                                            <form action="{{ route('notes.share.revoke', [$note, $shared->id]) }}" method="POST" onsubmit="return confirm('Cabut akses untuk {{ $shared->email }}?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="text-sm text-red-500 hover:text-red-700">Cabut</button>
+                                            </form>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                    </div>
+                @endif
+
             </div>
         </div>
     </div>

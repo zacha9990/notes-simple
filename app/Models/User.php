@@ -47,4 +47,10 @@ class User extends Authenticatable
         return $this->hasMany(Note::class);
     }
 
+    public function sharedNotes()
+    {
+        return $this->belongsToMany(\App\Models\Note::class, 'note_user')
+                    ->withPivot('permission','shared_by')
+                    ->withTimestamps();
+    }
 }

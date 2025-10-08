@@ -30,7 +30,9 @@ class NotePolicy
      */
     public function view(User $user, Note $note)
     {
-        //
+        if ($user->id === $note->user_id) return true;
+        if ($note->is_public) return true; 
+        return $note->sharedWith()->where('users.id', $user->id)->exists();
     }
 
     /**
@@ -53,7 +55,9 @@ class NotePolicy
      */
     public function update(User $user, Note $note)
     {
-        return $user->id === $note->user_id;
+        if ($user->id === $note->user_id) return true;
+        $rel = $note->sharedWith()->where('users.id', $user->id)->first();
+        return $rel && $rel->pivot->permission === 'edit';
     }
 
     /**
@@ -90,5 +94,10 @@ class NotePolicy
     public function forceDelete(User $user, Note $note)
     {
         //
+    }
+
+    public function share(User $user, Note $note)
+    {
+        return $user->id === $note->user_id; // only owner can share/revoke
     }
 }

@@ -10,9 +10,19 @@ class NoteController extends Controller
 {
     public function index()
     {
-        $notes = Auth::user()->notes()->latest()->get();
+        $notes = Note::with('user', 'sharedWith')
+            ->where(function ($q) {
+                $q->where('user_id', auth()->id())
+                ->orWhereHas('sharedWith', function ($q2) {
+                    $q2->where('users.id', auth()->id());
+                });
+            })
+            ->latest()
+            ->get();
+
         return view('notes.index', compact('notes'));
     }
+
 
     public function create()
     {
@@ -21,6 +31,8 @@ class NoteController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorize('create', Note::class);
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'nullable|string',
@@ -33,18 +45,13 @@ class NoteController extends Controller
 
     public function edit(Note $note)
     {
-        if ($note->user_id !== auth()->id()) {
-            abort(403, 'Kamu tidak punya akses ke catatan ini.');
-        }
-
+        $this->authorize('update', $note);
         return view('notes.edit', compact('note'));
     }
 
     public function update(Request $request, Note $note)
     {
-        if ($note->user_id !== auth()->id()) {
-            abort(403, 'Kamu tidak punya akses ke catatan ini.');
-        }
+        $this->authorize('update', $note);
 
         $validated = $request->validate([
             'title' => 'required|string|max:255',
@@ -56,6 +63,7 @@ class NoteController extends Controller
         return redirect()->route('notes.index')->with('success', 'Catatan berhasil diperbarui!');
     }
 
+
     public function destroy(Note $note)
     {
         $this->authorize('delete', $note);
@@ -66,11 +74,8 @@ class NoteController extends Controller
 
     public function show(Note $note)
     {
-        // Pastikan user hanya bisa lihat catatannya sendiri (kalau ada sistem user)
-        if ($note->user_id !== auth()->id()) {
-            abort(403, 'Kamu tidak punya akses ke catatan ini.');
-        }
-
+        $this->authorize('view', $note);
+        $note->load('user', 'sharedWith');
         return view('notes.show', compact('note'));
     }
 }

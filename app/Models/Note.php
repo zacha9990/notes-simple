@@ -34,4 +34,35 @@ class Note extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function sharedWith()
+    {
+        return $this->belongsToMany(User::class, 'note_user')
+                    ->withPivot('permission','shared_by')
+                    ->withTimestamps();
+    }
+
+    // helper: share note with a user
+    public function shareWith(User $user, string $permission = 'view', ?int $sharedBy = null)
+    {
+        $this->sharedWith()->syncWithoutDetaching([
+            $user->id => [
+                'permission' => $permission,
+                'shared_by' => $sharedBy ?? auth()->id()
+            ]
+        ]);
+        return $this;
+    }
+
+    public function revokeShare(User $user)
+    {
+        $this->sharedWith()->detach($user->id);
+        return $this;
+    }
+
+    public function permissionFor(User $user)
+    {
+        $rel = $this->sharedWith()->where('users.id', $user->id)->first();
+        return $rel ? $rel->pivot->permission : null;
+    }
 }
