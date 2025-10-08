@@ -1,64 +1,318 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# 📝 Notepad App - Collaborative Note Taking Application
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern, feature-rich note-taking web application built with Laravel 8 and PostgreSQL. Create, share, and collaborate on notes with granular permission controls.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-8.75-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-7.3|8.0-777BB4?style=flat-square&logo=php&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?style=flat-square&logo=postgresql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.1.0-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🔐 Authentication
+- User registration and login
+- Secure password hashing
+- Session management with "Remember Me" option
+- Built with Laravel Breeze
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 📄 Note Management
+- **Create** notes with title and content
+- **Read** notes with markdown support
+- **Update** notes with rich text editing
+- **Delete** notes (soft delete with recovery option)
+- Markdown rendering for formatted content
 
-## Learning Laravel
+### 🤝 Collaboration Features
+- **Share notes** with specific users via email
+- **Granular permissions**: View-only or Edit access
+- **Track sharing**: See who shared the note
+- **Revoke access** anytime
+- **Public sharing**: Generate shareable public links
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 💬 Comments System
+- Add comments to any note you can view
+- Delete your own comments
+- Note owners can moderate all comments
+- Real-time timestamps with human-readable format
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 🔒 Security & Authorization
+- Policy-based authorization
+- Owner-only operations (delete, share management)
+- Permission-based editing
+- Protected routes with middleware
+- CSRF protection
 
-## Laravel Sponsors
+## 🛠️ Tech Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### Backend
+- **Laravel 8.75** - PHP Framework
+- **PostgreSQL** - Primary Database
+- **Laravel Breeze** - Authentication scaffolding
+- **Laravel Sanctum** - API authentication
+- **Eloquent ORM** - Database interactions
 
-### Premium Partners
+### Frontend
+- **Tailwind CSS 3.1.0** - Utility-first CSS framework
+- **Alpine.js 3.4.2** - Lightweight JavaScript framework
+- **Blade Templates** - Laravel templating engine
+- **@tailwindcss/forms** - Form styling plugin
+- **@tailwindcss/typography** - Prose/markdown styling
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### Build Tools
+- **Laravel Mix 6.0.6** - Asset compilation
+- **PostCSS & Autoprefixer** - CSS processing
+- **Webpack** - Module bundler
 
-## Contributing
+## 📋 Prerequisites
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP >= 7.3 or 8.0
+- Composer
+- Node.js >= 14.x & NPM
+- PostgreSQL >= 12.x
 
-## Code of Conduct
+## 🚀 Installation
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 1. Clone the repository
+```bash
+git clone <repository-url>
+cd notepad-app
+```
 
-## Security Vulnerabilities
+### 2. Install PHP dependencies
+```bash
+composer install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Install Node dependencies
+```bash
+npm install
+```
 
-## License
+### 4. Environment setup
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. Configure database
+Edit `.env` file:
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=noteapp_db
+DB_USERNAME=postgres
+DB_PASSWORD=your_password
+```
+
+### 6. Create database
+```bash
+createdb noteapp_db
+# or use PostgreSQL client
+psql -U postgres -c "CREATE DATABASE noteapp_db;"
+```
+
+### 7. Run migrations
+```bash
+php artisan migrate
+```
+
+### 8. Compile assets
+```bash
+# Development
+npm run dev
+
+# Production
+npm run prod
+
+# Watch mode (auto-compile on changes)
+npm run watch
+```
+
+### 9. Start development server
+```bash
+php artisan serve
+```
+
+Visit: `http://localhost:8000`
+
+## 📁 Project Structure
+
+```
+notepad-app/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── CommentController.php
+│   │   │   ├── NoteController.php
+│   │   │   ├── NoteShareController.php
+│   │   │   └── PublicNoteController.php
+│   │   └── Middleware/
+│   ├── Models/
+│   │   ├── Comment.php
+│   │   ├── Note.php
+│   │   └── User.php
+│   ├── Policies/
+│   │   └── NotePolicy.php
+│   └── Providers/
+│       └── AuthServiceProvider.php
+├── database/
+│   └── migrations/
+├── resources/
+│   ├── views/
+│   │   ├── layouts/
+│   │   │   ├── app.blade.php
+│   │   │   ├── guest.blade.php
+│   │   │   ├── navigation.blade.php
+│   │   │   └── flash.blade.php
+│   │   ├── notes/
+│   │   │   ├── index.blade.php
+│   │   │   ├── create.blade.php
+│   │   │   ├── edit.blade.php
+│   │   │   └── show.blade.php
+│   │   └── public/
+│   │       └── show.blade.php
+│   └── css/
+├── routes/
+│   ├── web.php
+│   └── auth.php
+├── tailwind.config.js
+├── package.json
+└── composer.json
+```
+
+## 🗄️ Database Schema
+
+### Tables
+
+#### `users`
+- User authentication and profile information
+- Email must be unique
+
+#### `notes`
+- Stores note title, content, and metadata
+- Supports soft deletes
+- UUID for public sharing
+
+#### `note_user` (Pivot Table)
+- Many-to-many relationship between users and notes
+- Permissions: `view` or `edit`
+- Tracks who shared the note
+
+#### `comments`
+- Comments on notes
+- Linked to user and note
+- Cascade delete with parent note
+
+### Relationships
+- **User → Notes**: One-to-Many (ownership)
+- **User ↔ Notes**: Many-to-Many (sharing)
+- **Note → Comments**: One-to-Many
+- **User → Comments**: One-to-Many
+
+## 🎯 Usage Guide
+
+### Creating a Note
+1. Click "Tambah Catatan" button
+2. Enter title and content
+3. Click "Simpan"
+
+### Sharing a Note
+1. Open note detail page
+2. Scroll to "Bagikan catatan ini" section
+3. Enter recipient's email
+4. Select permission (View or Edit)
+5. Click "Bagikan"
+
+### Making Note Public
+1. Open note detail page
+2. Click "🌐 Bagikan ke Publik" button
+3. Copy the generated public URL
+4. Share URL with anyone (no login required)
+
+### Adding Comments
+1. View any note you have access to
+2. Scroll to comments section
+3. Write your comment
+4. Click "Kirim"
+
+## 🔐 Permission System
+
+| Action | Owner | Shared (View) | Shared (Edit) | Public |
+|--------|-------|---------------|---------------|--------|
+| View   | ✅    | ✅            | ✅            | ✅     |
+| Edit   | ✅    | ❌            | ✅            | ❌     |
+| Delete | ✅    | ❌            | ❌            | ❌     |
+| Share  | ✅    | ❌            | ❌            | ❌     |
+| Comment| ✅    | ✅            | ✅            | ❌     |
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+php artisan test
+
+# Run specific test file
+php artisan test --filter=NoteTest
+
+# With coverage
+php artisan test --coverage
+```
+
+## 📝 Available Scripts
+
+```bash
+# Development
+npm run dev          # Compile assets for development
+npm run watch        # Watch and auto-compile on changes
+npm run hot          # Hot module replacement
+
+# Production
+npm run prod         # Compile and minify for production
+
+# Laravel
+php artisan serve    # Start development server
+php artisan migrate  # Run migrations
+php artisan tinker   # Laravel REPL
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## 👨‍💻 Author
+
+Created with ❤️ by Zacharias Hendrik
+
+## 🐛 Bug Reports
+
+If you discover any bugs, please create an issue on GitHub with:
+- Description of the bug
+- Steps to reproduce
+- Expected behavior
+- Screenshots (if applicable)
+
+## 📧 Contact
+
+For questions or support, please contact: [your-email@example.com]
+
+## 🙏 Acknowledgments
+
+- Laravel Framework Team
+- Tailwind CSS Team
+- Alpine.js Team
+- All contributors
+
+---
+
+**Note**: This application is for educational/demonstration purposes. Please ensure proper security measures before deploying to production.
