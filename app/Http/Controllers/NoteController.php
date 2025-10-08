@@ -32,8 +32,6 @@ class NoteController extends Controller
 
     public function store(Request $request)
     {
-        $this->authorize('create', Note::class);
-
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'nullable|string',

@@ -29,7 +29,7 @@
 
                 {{-- Isi catatan --}}
                 <div class="prose prose-blue max-w-none text-gray-800 leading-relaxed mb-8">
-                    {!! nl2br(e($note->content)) !!}
+                    {!! Str::markdown($note->content) !!}
                 </div>
 
                 {{-- Tombol aksi --}}
